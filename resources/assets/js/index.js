@@ -125,6 +125,11 @@
                         _this.wrap.find('.sku_attr_key_val tbody').append(html);
                         break;
                     default:
+                        if (tr.length === 0) {
+                            let newTr = $(_this.getHtml());
+                            _this.wrap.find('.sku_attr_key_val tbody').append(newTr);
+                            tr = newTr;
+                        }
                         tr.find('td:eq(0) input').val(attr_key);
                         // 规格值
                         let attr_val_td = tr.find('td:eq(1)');
